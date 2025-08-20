@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Your Bug Reports</h2>
+
+{% if last_bug %}
+<div class="alert alert-info">Last submitted bug: {{ last_bug }}</div>
+{% endif %}
+
+<a class="btn btn-success mb-3" href="{{ url_for('submit_bug') }}">Submit New Bug</a>
+
+<ul class="list-group">
+    {% for b in bugs %}
+    <li class="list-group-item">
+        <strong>{{ b.title }}</strong><br>
+        {{ b.description }}<br>
+        <small>Submitted on {{ b.date }}</small>
+    </li>
+    {% else %}
+    <li class="list-group-item">No bugs submitted yet.</li>
+    {% endfor %}
+</ul>
+{% endblock %}
